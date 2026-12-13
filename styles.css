@@ -1366,3 +1366,17 @@ body,
     background: #fff7f7 !important;
   }
 }
+/* Smaller logo on mobile */
+@media (max-width: 600px) {
+  .brand img {
+    width: 240px;
+    height: auto;
+  }
+}
+
+@media (max-width: 360px) {
+  .brand img {
+    width: 160px;
+  }
+}
+
