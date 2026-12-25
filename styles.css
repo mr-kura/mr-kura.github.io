@@ -1399,3 +1399,10 @@ footer a:hover {
 .observatory-top {
   border-bottom: 0;
 }
+
+/* Remove the shaded background behind the homepage tools and skills strip. */
+.tools-band {
+  background: #fff;
+  border-top: 0;
+  border-bottom: 0;
+}
