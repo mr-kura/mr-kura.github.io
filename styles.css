@@ -1380,3 +1380,13 @@ body,
   }
 }
 
+/* Footer privacy link */
+footer a {
+  margin-left: 5px;
+  color: var(--blue);
+  font-weight: 600;
+  transition: color .2s ease;
+}
+footer a:hover {
+  color: #2e3d98;
+}
