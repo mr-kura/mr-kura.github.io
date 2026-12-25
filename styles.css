@@ -1390,3 +1390,12 @@ footer a {
 footer a:hover {
   color: #2e3d98;
 }
+
+/* Homepage refinements: keep sections white and remove the Observatory divider. */
+.services-section {
+  background: #fff;
+}
+
+.observatory-top {
+  border-bottom: 0;
+}
