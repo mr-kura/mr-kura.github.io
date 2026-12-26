@@ -1145,7 +1145,8 @@ footer a:hover {
     width: auto !important;
     max-width: min(240px, calc(100% - 70px)) !important;
     min-width: 0 !important;
-    margin-left: auto !important;
+    margin-left: 0 !important;
+    margin-right: auto !important;
     overflow: hidden !important;
   }
 
