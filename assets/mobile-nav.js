@@ -1,49 +1,34 @@
 (() => {
   const menus = Array.from(document.querySelectorAll('.site-header .mobile-menu'));
 
-  function updateMenu(menu) {
+  function sync(menu) {
     const trigger = menu.querySelector(':scope > summary');
-    if (!trigger) return;
-    trigger.setAttribute('aria-expanded', menu.open ? 'true' : 'false');
-    trigger.setAttribute('aria-label', menu.open ? 'Close navigation menu' : 'Open navigation menu');
+    if (trigger) {
+      trigger.setAttribute('aria-expanded', String(menu.open));
+      trigger.setAttribute('aria-label', menu.open ? 'Close navigation menu' : 'Open navigation menu');
+    }
   }
 
-  function closeMenu(menu) {
-    if (menu.open) menu.open = false;
-    updateMenu(menu);
-  }
-
-  function closeWhenOutside(event) {
-    menus.forEach((menu) => {
-      if (menu.open && !menu.contains(event.target)) closeMenu(menu);
-    });
+  function close(menu, restoreFocus = false) {
+    menu.open = false;
+    sync(menu);
+    if (restoreFocus) menu.querySelector(':scope > summary')?.focus();
   }
 
   menus.forEach((menu) => {
-    updateMenu(menu);
-    menu.addEventListener('toggle', () => updateMenu(menu));
+    sync(menu);
+    menu.addEventListener('toggle', () => sync(menu));
+    menu.querySelector('.mobile-menu-backdrop')?.addEventListener('click', () => close(menu));
+    menu.querySelector('.mobile-menu-close')?.addEventListener('click', () => close(menu, true));
+    menu.querySelectorAll('nav a').forEach((link) => {
+      link.addEventListener('click', () => close(menu));
+    });
   });
-
-  // Capture phase prevents other page handlers from swallowing the dismissal.
-  // touchstart covers older iOS event paths; pointerdown covers modern devices.
-  document.addEventListener('touchstart', closeWhenOutside, { capture: true, passive: true });
-  document.addEventListener('pointerdown', closeWhenOutside, true);
-  document.addEventListener('click', (event) => {
-    const link = event.target.closest && event.target.closest('.site-header .mobile-menu nav a');
-    if (link) {
-      const menu = link.closest('.mobile-menu');
-      if (menu) closeMenu(menu);
-      return;
-    }
-    closeWhenOutside(event);
-  }, true);
 
   document.addEventListener('keydown', (event) => {
     if (event.key !== 'Escape') return;
     menus.forEach((menu) => {
-      if (!menu.open) return;
-      closeMenu(menu);
-      menu.querySelector(':scope > summary')?.focus();
+      if (menu.open) close(menu, true);
     });
   });
 })();
