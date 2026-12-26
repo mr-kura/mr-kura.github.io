@@ -1,66 +1,49 @@
 (() => {
-  const menus = [...document.querySelectorAll('.mobile-menu')];
+  const menus = Array.from(document.querySelectorAll('.site-header .mobile-menu'));
 
-  function syncMenu(menu) {
-    const summary = menu.querySelector(':scope > summary');
-    if (!summary) return;
-    summary.setAttribute('aria-expanded', String(menu.open));
-    summary.setAttribute(
-      'aria-label',
-      menu.open ? 'Close navigation menu' : 'Open navigation menu'
-    );
+  function updateMenu(menu) {
+    const trigger = menu.querySelector(':scope > summary');
+    if (!trigger) return;
+    trigger.setAttribute('aria-expanded', menu.open ? 'true' : 'false');
+    trigger.setAttribute('aria-label', menu.open ? 'Close navigation menu' : 'Open navigation menu');
   }
 
   function closeMenu(menu) {
-    if (!menu.open) return;
-    menu.open = false;
-    syncMenu(menu);
+    if (menu.open) menu.open = false;
+    updateMenu(menu);
+  }
+
+  function closeWhenOutside(event) {
+    menus.forEach((menu) => {
+      if (menu.open && !menu.contains(event.target)) closeMenu(menu);
+    });
   }
 
   menus.forEach((menu) => {
-    syncMenu(menu);
-    menu.addEventListener('toggle', () => syncMenu(menu));
+    updateMenu(menu);
+    menu.addEventListener('toggle', () => updateMenu(menu));
   });
 
-  // Capture outside taps early so the menu closes even when the tapped
-  // background contains text, images, or other non-interactive elements.
-  document.addEventListener('pointerdown', (event) => {
-    const path = typeof event.composedPath === 'function'
-      ? event.composedPath()
-      : [];
-
-    menus.forEach((menu) => {
-      const tappedInside = path.length
-        ? path.includes(menu)
-        : menu.contains(event.target);
-
-      if (menu.open && !tappedInside) closeMenu(menu);
-    });
-  }, true);
-
-  // Keep click handling as a fallback for browsers/devices with incomplete
-  // Pointer Events support, and close after a navigation link is selected.
+  // Capture phase prevents other page handlers from swallowing the dismissal.
+  // touchstart covers older iOS event paths; pointerdown covers modern devices.
+  document.addEventListener('touchstart', closeWhenOutside, { capture: true, passive: true });
+  document.addEventListener('pointerdown', closeWhenOutside, true);
   document.addEventListener('click', (event) => {
-    const link = event.target.closest?.('.mobile-menu nav a');
+    const link = event.target.closest && event.target.closest('.site-header .mobile-menu nav a');
     if (link) {
       const menu = link.closest('.mobile-menu');
       if (menu) closeMenu(menu);
       return;
     }
-
-    menus.forEach((menu) => {
-      if (menu.open && !menu.contains(event.target)) closeMenu(menu);
-    });
-  });
+    closeWhenOutside(event);
+  }, true);
 
   document.addEventListener('keydown', (event) => {
     if (event.key !== 'Escape') return;
-
     menus.forEach((menu) => {
-      if (menu.open) {
-        closeMenu(menu);
-        menu.querySelector(':scope > summary')?.focus();
-      }
+      if (!menu.open) return;
+      closeMenu(menu);
+      menu.querySelector(':scope > summary')?.focus();
     });
   });
 })();
