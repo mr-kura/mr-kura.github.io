@@ -1043,6 +1043,11 @@ footer a:hover {
     align-items: center !important;
     justify-content: space-between !important;
     gap: 14px !important;
+    width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    padding-left: 0 !important;
+    padding-right: 18px !important;
   }
 
   .site-header .desktop-nav { display: none !important; }
