@@ -1406,3 +1406,69 @@ footer a:hover {
   border-top: 0;
   border-bottom: 0;
 }
+
+
+/* Final mobile navigation repair: keep the dropdown compact and all links visible. */
+@media (max-width: 700px) {
+  .site-header .mobile-menu {
+    position: relative !important;
+    isolation: isolate;
+  }
+
+  .site-header .mobile-menu > summary {
+    position: relative;
+    z-index: 2;
+    pointer-events: auto !important;
+  }
+
+  .site-header .mobile-menu > nav {
+    position: absolute !important;
+    inset: calc(100% + 10px) 0 auto auto !important;
+    display: none !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+    gap: 2px !important;
+    width: min(240px, calc(100vw - 32px)) !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: calc(100svh - 130px) !important;
+    padding: 8px !important;
+    overflow-y: auto !important;
+    box-sizing: border-box !important;
+    background: #fff !important;
+    border: 1px solid #e9eaf0 !important;
+    border-radius: 12px !important;
+    box-shadow: 0 12px 30px rgba(0,0,0,.14) !important;
+    z-index: 1005 !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+  }
+
+  .site-header .mobile-menu[open] > nav {
+    display: flex !important;
+  }
+
+  .site-header .mobile-menu > nav > a,
+  .site-header .mobile-menu > nav > a:nth-child(n) {
+    display: block !important;
+    position: static !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 12px 13px !important;
+    color: #171923 !important;
+    background: transparent !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    line-height: 1.4 !important;
+    text-align: left !important;
+    text-decoration: none !important;
+    white-space: nowrap !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+  }
+}
