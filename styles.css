@@ -1194,3 +1194,24 @@ footer a:hover {
 @media (prefers-reduced-motion: reduce) {
   .site-header .mobile-menu > nav { transition: none !important; }
 }
+
+@media (max-width: 700px) {
+  .site-header .brand {
+    display: block !important;
+    flex: 0 1 auto !important;
+    width: auto !important;
+    max-width: min(240px, calc(100% - 70px)) !important;
+    min-width: 0 !important;
+    margin-left: auto !important;
+    overflow: hidden !important;
+  }
+  .site-header .brand img {
+    display: block !important;
+    width: 100% !important;
+    max-width: 240px !important;
+    height: auto !important;
+  }
+  body:has(.site-header .mobile-menu[open]) {
+    overflow: hidden !important;
+  }
+}
