@@ -1171,3 +1171,25 @@ footer a:hover {
 @media (max-width: 700px) {
   .site-header .brand { transform: translateX(-22px) !important; }
 }
+
+
+/* Final requested mobile logo and Observatory spacing adjustments. */
+@media (max-width: 700px) {
+  .site-header {
+    padding-left: 10px !important;
+  }
+  .site-header .brand {
+    max-width: min(230px, calc(100% - 70px)) !important;
+    transform: translateX(-28px) !important;
+  }
+  .site-header .brand img {
+    max-width: 230px !important;
+  }
+}
+
+/* Keep the Observatory action slightly lower and more compact. */
+.observatory-top > .button {
+  margin-top: 12px;
+  padding: 10px 17px;
+  font-size: 13px;
+}
