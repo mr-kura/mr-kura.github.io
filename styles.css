@@ -1220,3 +1220,20 @@ footer a:hover {
     padding-top: 28px !important;
   }
 }
+
+
+/* Tighten the transition from the About paragraph to the Services section. */
+#about {
+  padding-bottom: 30px !important;
+}
+#services {
+  padding-top: 30px !important;
+}
+@media (max-width: 640px) {
+  #about {
+    padding-bottom: 22px !important;
+  }
+  #services {
+    padding-top: 22px !important;
+  }
+}
