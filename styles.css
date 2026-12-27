@@ -1209,3 +1209,14 @@ footer a:hover {
     padding-top: 8px !important;
   }
 }
+
+
+/* Tighten only the transition from the final service card to The Observatory. */
+.observatory-preview {
+  padding-top: 42px !important;
+}
+@media (max-width: 700px) {
+  .observatory-preview {
+    padding-top: 28px !important;
+  }
+}
