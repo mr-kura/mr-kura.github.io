@@ -1189,7 +1189,7 @@ footer a:hover {
 
 /* Keep the Observatory action slightly lower and compact. */
 .observatory-top > .button {
-  margin-top: 16px;
+  margin-top: 22px;
   padding: 10px 17px;
   font-size: 13px;
 }
