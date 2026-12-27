@@ -1187,26 +1187,25 @@ footer a:hover {
   }
 }
 
-/* Keep the Observatory action slightly lower and more compact. */
+/* Keep the Observatory action slightly lower and compact. */
 .observatory-top > .button {
-  margin-top: 12px;
+  margin-top: 16px;
   padding: 10px 17px;
   font-size: 13px;
 }
 
-
-/* Reduce the vertical gap between The Observatory and Contact. */
+/* Tighten the space after The Observatory before Contact. */
 .observatory-preview {
-  padding-bottom: 42px !important;
+  padding-bottom: 18px !important;
 }
 .contact-section {
-  padding-top: 42px !important;
+  padding-top: 18px !important;
 }
 @media (max-width: 700px) {
   .observatory-preview {
-    padding-bottom: 30px !important;
+    padding-bottom: 8px !important;
   }
   .contact-section {
-    padding-top: 30px !important;
+    padding-top: 8px !important;
   }
 }
