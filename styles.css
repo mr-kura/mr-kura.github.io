@@ -1193,3 +1193,20 @@ footer a:hover {
   padding: 10px 17px;
   font-size: 13px;
 }
+
+
+/* Reduce the vertical gap between The Observatory and Contact. */
+.observatory-preview {
+  padding-bottom: 42px !important;
+}
+.contact-section {
+  padding-top: 42px !important;
+}
+@media (max-width: 700px) {
+  .observatory-preview {
+    padding-bottom: 30px !important;
+  }
+  .contact-section {
+    padding-top: 30px !important;
+  }
+}
